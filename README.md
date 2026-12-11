@@ -1,5 +1,8 @@
 # Sidequest — a bounty board where the reward is already on the chain
 
+[![gno test](https://github.com/simsue-labs/sidequest/actions/workflows/test.yml/badge.svg)](https://github.com/simsue-labs/sidequest/actions/workflows/test.yml)
+
+
 Anyone posts a bounty by attaching the GNOT to the call. Anyone claims it with a
 short note and a sha256 of what they delivered. The poster — or the reviewer
 named when the bounty was posted — accepts one claim, and that acceptance pays
