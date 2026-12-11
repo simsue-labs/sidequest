@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GnoBounty — the reward is already on the chain</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0b0e14; color: #e8ecf4;
+         font: 17px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 56px 22px 80px; }
+  h1 { font-size: 40px; margin: 0 0 6px; letter-spacing: -0.5px; }
+  .tag { color: #4ade9b; font-size: 19px; margin-bottom: 26px; }
+  video { width: 100%; border-radius: 14px; border: 1px solid #24402f; background: #000; }
+  p { color: #9ca7be; }
+  code { background: #141a26; padding: 2px 6px; border-radius: 5px; font-size: 15px; }
+  a { color: #4ade9b; }
+  ul { color: #9ca7be; }
+  table { width: 100%; border-collapse: collapse; color: #9ca7be; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #1e2a3c; }
+  th { color: #7e889d; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  .links { display: grid; gap: 10px; margin: 26px 0; }
+  .links a { display: block; padding: 14px 16px; border: 1px solid #24402f;
+             border-radius: 12px; text-decoration: none; background: #101a14; }
+  .links span { display: block; color: #7e889d; font-size: 13px; }
+  .note { border-left: 3px solid #24402f; padding-left: 14px; font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GnoBounty</h1>
+  <div class="tag">A bounty board where the reward is already on the chain — on Gno.land.</div>
+
+  <video controls playsinline src="docs/gnobounty.mp4"></video>
+
+  <p>Anyone posts a bounty by attaching the GNOT to the call. Anyone claims it
+  with a note and a sha256 of what they delivered. The poster — or the reviewer
+  named when the bounty was posted — accepts one claim, and that acceptance pays
+  the worker <strong>in the same transaction</strong>. A closed bounty has already
+  paid the worker or refunded the poster, so the realm never carries a pot.</p>
+
+  <div class="links">
+    <a href="https://onyx.testnets.gno.land/r/g1clg66ctg04upf7tpaww5nmt0ymmuq0evm095h8/bounty">
+      Live realm on the Onyx testnet
+      <span>gno.land/r/g1clg66…95h8/bounty — package status <code>live</code></span></a>
+    <a href="https://onyx.testnets.gno.land/r/g1clg66ctg04upf7tpaww5nmt0ymmuq0evm095h8/bounty:bounty/3">
+      Bounty 3 — open, one claim waiting
+      <span>the state a visitor can act on</span></a>
+    <a href="https://github.com/simsue-labs/gnobounty">
+      Source (MIT)
+      <span>realm, render, six tests, deploy and seed scripts</span></a>
+  </div>
+
+  <h3>Live, from <code>vm/qrender</code>, at deploy time</h3>
+  <table>
+    <tr><th>id</th><th>reward</th><th>state</th><th>claims</th><th>title</th></tr>
+    <tr><td>1</td><td>2.00 GNOT</td><td>awarded</td><td>1</td><td>Add a dark-mode stylesheet to the demo page</td></tr>
+    <tr><td>2</td><td>3.00 GNOT</td><td>cancelled</td><td>0</td><td>Write table-driven tests for the amount formatter</td></tr>
+    <tr><td>3</td><td>1.50 GNOT</td><td>open</td><td>1</td><td>Draw a one-colour logo for the realm</td></tr>
+  </table>
+
+  <h3>The four calls</h3>
+  <ul>
+    <li><code>Post(title, memo, reviewer)</code> + attached ugnot — locks the reward, returns the id.</li>
+    <li><code>ClaimBounty(id, sha256, note)</code> — records a delivery; no money moves.</li>
+    <li><code>Award(id, claimIndex, note)</code> — poster or named reviewer; pays that worker.</li>
+    <li><code>Cancel(id, reason)</code> — poster before an award, reviewer any time; refunds the poster.</li>
+  </ul>
+
+  <p class="note">Escape is on-chain too: the reviewer can cancel a bounty whose
+  poster has disappeared, so a stuck reward goes back rather than sitting in the
+  realm. A poster cannot claim their own bounty, a stranger cannot award, and a
+  bounty cannot be paid twice — each of those is a panic the test suite asserts.</p>
+</main>
+</body>
+</html>
