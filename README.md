@@ -1,4 +1,4 @@
-# GnoBounty — a bounty board where the reward is already on the chain
+# Sidequest — a bounty board where the reward is already on the chain
 
 Anyone posts a bounty by attaching the GNOT to the call. Anyone claims it with a
 short note and a sha256 of what they delivered. The poster — or the reviewer
@@ -6,17 +6,17 @@ named when the bounty was posted — accepts one claim, and that acceptance pays
 the worker **in the same transaction**. There is no pot that survives a bounty:
 a closed bounty has already paid the worker or refunded the poster.
 
-Built for **Gnome Tavern** (Gno.land hackathon). MIT.
+Built for **Gnome Tavern** (Gno.land hackathon). MIT. The name avoids the reserved "Gno" prefix the hackathon rules forbid.
 
 ## Live on the Onyx testnet
 
 | what | where |
 | --- | --- |
-| realm | `gno.land/r/g1clg66ctg04upf7tpaww5nmt0ymmuq0evm095h8/bounty` |
-| web | https://onyx.testnets.gno.land/r/g1clg66ctg04upf7tpaww5nmt0ymmuq0evm095h8/bounty |
-| bounty page | https://onyx.testnets.gno.land/r/g1clg66ctg04upf7tpaww5nmt0ymmuq0evm095h8/bounty:bounty/3 |
-| deploy tx | height **1,784,096**, 16,893,610 gas, chain `onyx-1` |
-| package status | `vm/qpkgmeta_json` → **`live`** (GPAS verdict: *passed* 2026-12-11T14:34:20Z) |
+| realm | `gno.land/r/g1clg66ctg04upf7tpaww5nmt0ymmuq0evm095h8/sidequest` |
+| web | https://onyx.testnets.gno.land/r/g1clg66ctg04upf7tpaww5nmt0ymmuq0evm095h8/sidequest |
+| bounty page | https://onyx.testnets.gno.land/r/g1clg66ctg04upf7tpaww5nmt0ymmuq0evm095h8/sidequest:bounty/3 |
+| deploy tx | height **1,784,192**, 16,905,265 gas, chain `onyx-1` |
+| package status | `vm/qpkgmeta_json` → **`live`** (GPAS verdict: *passed* (live)) |
 
 Three bounties were run on the live realm with the demo keys
 (`scripts/seed.sh`), covering all three ways a bounty can end while one stays
@@ -24,17 +24,17 @@ open for a visitor to try:
 
 | id | reward | how it ended |
 | --- | --- | --- |
-| 1 | 2.00 GNOT | alice posted, bob claimed, carol (the named reviewer) awarded → bob paid |
-| 2 | 3.00 GNOT | dave posted, then cancelled before any claim → 3.00 GNOT back to dave |
-| 3 | 1.50 GNOT | bob posted, alice claimed, still **open** — dave can award or bob can cancel |
+| 1 | 1.50 GNOT | bob posted, alice claimed, still **open** — dave can award or bob can cancel |
+| 2 | 2.00 GNOT | alice posted, bob claimed, carol (the named reviewer) awarded → bob paid |
+| 3 | 3.00 GNOT | dave posted, then cancelled before any claim → 3.00 GNOT back to dave |
 
 `vm/qrender` on the live realm returns exactly that board:
 
 ```
 | id | reward (GNOT) | state | claims | poster | title |
-| 1 | 2.00 | awarded | 1 | g198gf7u...lwyy | Add a dark-mode stylesheet to the demo page |
-| 2 | 3.00 | cancelled | 0 | g1tmaxxd...te9t | Write table-driven tests for the amount formatter |
-| 3 | 1.50 | open | 1 | g1ypm5jf...nnxn | Draw a one-colour logo for the realm |
+| 1 | 1.50 | open | 1 | g1ypm5jf...nnxn | Draw a one-colour logo for the realm |
+| 2 | 2.00 | awarded | 1 | g198gf7u...lwyy | Add a dark-mode stylesheet to the sidequest page |
+| 3 | 3.00 | cancelled | 0 | g1tmaxxd...te9t | Write table-driven tests for the amount formatter |
 ```
 
 ### Onyx parks new packages as inert
@@ -77,7 +77,7 @@ claims and the next call each side can make. Every entry point calls
 
 ```
 $ gno test .
-ok  	.	2.07s
+ok  	.	1.61s
 $ gno lint .     # no output
 ```
 
@@ -100,7 +100,7 @@ GNOKEY_PASS=… GNOKEY=/path/to/gnokey GNOKEY_HOME=~/.config/gno \
 bounty.gno        state, entry points, and the invariants each one enforces
 render.gno        the board, one bounty page, amount formatting, short addresses
 bounty_test.gno   the six tests listed above
-gnomod.toml       module gno.land/r/simsue/bounty
+gnomod.toml       module gno.land/r/simsue/sidequest
 scripts/          deploy.sh, seed.sh
 index.html        the landing page for GitHub Pages
 docs/             demo clip built from the live realm's own output
