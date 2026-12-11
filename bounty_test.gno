@@ -1,4 +1,4 @@
-package bounty
+package sidequest
 
 import (
 	"chain"
@@ -28,7 +28,7 @@ func lock(cur realm, addr address, amount int64) {
 	coins := chain.Coins{{Denom, amount}}
 	banker.NewBanker(banker.BankerTypeRealmSend, cur).SendCoins(
 		addr,
-		chain.PackageAddress("gno.land/r/simsue/bounty"),
+		chain.PackageAddress("gno.land/r/simsue/sidequest"),
 		coins,
 	)
 	testing.SetOriginSend(coins)
