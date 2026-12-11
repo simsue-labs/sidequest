@@ -5,7 +5,7 @@
 // poster (or a reviewer named when the bounty was posted) accepts one claim and
 // pays that worker in the same transaction. Nothing sits in the realm once a
 // bounty is closed: it is paid or refunded by the call that changes its state.
-package bounty
+package sidequest
 
 import (
 	"chain"
