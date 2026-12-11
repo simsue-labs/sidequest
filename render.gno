@@ -1,4 +1,4 @@
-package bounty
+package sidequest
 
 import (
 	"strconv"
@@ -36,7 +36,7 @@ func Render(path string) string {
 
 func renderHome() string {
 	var b strings.Builder
-	b.WriteString("# GnoBounty\n\n")
+	b.WriteString("# Sidequest\n\n")
 	b.WriteString("A bounty board where the reward is already on the chain. Anyone posts one by attaching ")
 	b.WriteString("the GNOT; anyone claims it with a note and a hash of what they delivered; the poster or ")
 	b.WriteString("the reviewer named at posting accepts one claim and the payment is that same transaction.\n\n")
